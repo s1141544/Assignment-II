@@ -1,0 +1,154 @@
+# UVa 11475 – Extend to Palindrome
+
+## 1. Problem Information
+
+- **Online Judge:** UVa
+- **Problem Number:** 11475
+- **Problem Name:** Extend to Palindrome
+- **Programming Language:** C++
+- **Source File:** `src/11475.cpp`
+- **Date:** 2027-01-01
+- **Submission Result:** Not Submitted
+
+## 2. Problem Statement in My Own Words
+
+The problem asks us to convert a given string into a palindrome by adding the fewest possible characters to its end.
+
+A palindrome is a word or string that reads the same forward and backward.
+
+For example:
+- `aaaa` is already a palindrome, so the answer is `aaaa`.
+- `abba` is already a palindrome, so the answer is `abba`.
+- `xyz` becomes `xyzyx` by adding `yx`.
+- `amanaplanacanal` becomes `amanaplanacanalpanama`.
+
+The input contains multiple strings and ends at EOF.
+
+## 3. Thinking Logic and Solution Strategy
+
+I use the KMP Prefix Function (LPS) to find the longest palindromic suffix of the original string.
+
+Steps:
+
+1. Read the input string.
+2. Create another string by reversing the original string.
+3. Combine the reversed string, a separator character `#`, and the original string.
+4. Calculate the LPS array using the KMP algorithm.
+5. The last LPS value represents the length of the longest palindromic suffix.
+6. Take the remaining characters from the reversed string.
+7. Append those characters to the original string.
+8. Print the resulting palindrome.
+
+This method finds the answer efficiently without checking every possible palindrome.
+
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(n)
+
+## 4. Pseudocode
+
+```text
+START
+
+WHILE a string can be read:
+    rev = reverse of string
+
+    combined = rev + "#" + string
+    Create LPS array initialized with 0
+
+    len = 0
+
+    FOR i from 1 to length(combined) - 1:
+        WHILE len > 0 AND combined[i] != combined[len]:
+            len = LPS[len - 1]
+
+        IF combined[i] == combined[len]:
+            len = len + 1
+
+        LPS[i] = len
+
+    palindromicSuffix = last value of LPS
+
+    result = string + remaining characters of rev
+              starting from palindromicSuffix
+
+    PRINT result
+
+END
+```
+
+## 5. Fail Code vs Correct Code
+
+### Fail Code
+
+Not available.
+
+### Correct Code
+
+The correct solution uses the KMP Prefix Function to find the longest palindromic suffix.
+
+Instead of checking every possible number of characters to append, the algorithm calculates the required characters in linear time.
+
+## 6. Test Evidence
+
+### Sample Input
+
+```text
+aaaa
+abba
+amanaplanacanal
+xyz
+```
+
+### Expected Output
+
+```text
+aaaa
+abba
+amanaplanacanalpanama
+xyzyx
+```
+
+### Additional Test Cases
+
+| Input | Expected Output |
+|---|---|
+| `abc` | `abcba` |
+| `race` | `racecar` |
+| `abcd` | `abcdcba` |
+| `a` | `a` |
+| `abca` | `abcacba` |
+
+- **Test Status:** Pending independent execution.
+
+## 7. Difference and Reflection
+
+This problem requires finding the minimum number of characters that must be added to the end of a string.
+
+The important idea is to find the longest suffix that is already a palindrome. The remaining characters from the original string must be reversed and appended.
+
+I learned how to combine string reversal with the KMP Prefix Function to solve palindrome problems efficiently.
+
+## 8. AI Usage Disclaimer + AI Usage Record
+
+**AI Usage Disclaimer:**
+
+ChatGPT was used to help me understand the problem, explain the solution, and organize this report. I reviewed the explanation and checked the solution myself.
+
+**AI Usage Record:**
+
+- **Purpose:** Helped me understand the problem and improve my problem-solving approach.
+- **Tool:** ChatGPT
+- **Verification:** Pending independent execution.
+
+## 9. Final Re-review Checklist
+
+- [x] Read multiple strings until EOF.
+- [x] Reverse the original string.
+- [x] Combine both strings with a separator.
+- [x] Calculate the KMP Prefix Function.
+- [x] Find the longest palindromic suffix.
+- [x] Append the minimum required characters.
+- [x] Handle strings that are already palindromes.
+- [x] Use an O(n) algorithm.
+- [ ] Compile and test independently.
+- [ ] Submit to UVa Online Judge.
